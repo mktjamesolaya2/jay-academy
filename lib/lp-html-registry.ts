@@ -134,10 +134,10 @@ export const lpHtmlPages: LpHtmlEntry[] = [
     accent: "gold-black",
   },
   {
-    // Combo Black (17/11): 5 cursos online com 5 anos de acesso, oferta de Black
-    // Friday até 27/11. Fora do sitemap e com noindex (tráfego de anúncio e lista).
+    // Era a oferta de Black Friday (17 a 27/11). Desde 01/12 é a oferta normal do combo
+    // de 5 cursos (R$ 997), com o mesmo conteúdo da /combo5cursos. noindex.
     slug: "comboblack",
-    title: "Combo Black (Black Friday)",
+    title: "Combo 5 Cursos (ex-Black Friday)",
     htmlFile: "lp-html/comboblack.html",
     assetsDir: "public/lp/comboblack",
     category: "venda",

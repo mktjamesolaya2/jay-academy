@@ -46,6 +46,20 @@ arquivo, troque o NOME), registry, `reserved-slugs`, `PIXEL_SLUGS` + teste. **no
 
 ---
 
+## 🖤 `/comboblack` sem Black (01/12)
+
+A Black acabou em 27/11 e a Hotmart desativou a oferta de R$ 697: o link antigo (`off=zex6er0b`) passou a cair
+sozinho na oferta normal (`off=iogocds7`, **12x de R$ 103,11 ou R$ 997**), mas a página seguia anunciando R$ 697
+e "até 27/11". A pedido do James, `lp-html/comboblack.html` virou uma cópia da `/combo5cursos` (sem faixa, sem
+contador, sem "Black", economia de R$ 788), com canonical próprio, botões no `off=iogocds7` e o rótulo
+"Valor especial" no recibo e no fechamento. O slug continua `/comboblack` porque é o que foi divulgado.
+
+- ⚠️ `/comboblack` e `/combo5cursos` agora são a mesma página em dois arquivos: mudou uma, mude a outra.
+- ⚠️ A `/comboblack2` (Nano + Shadow) ainda fala em Black Friday e "até 27/11"; o preço dela não mudou
+  (R$ 394). Falta o James dizer o que fazer com ela.
+
+---
+
 ## 🇪🇸 James en España — `/jamesespanhafev2027` (24/11)
 
 Página **em espanhol** dos cursos presenciais do James na Espanha, organizados pela **Jenifer Izquierdo** (o nome "Jennifer Skeer" do primeiro pedido estava errado; corrigido pelo James em 24/11, com a foto dela). É uma
