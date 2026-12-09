@@ -134,3 +134,26 @@ test("href relativo ou inválido volta como está, sem lançar", () => {
   assert.equal(montarUrlCheckout("", CAMPANHA), "");
   assert.equal(montarUrlCheckout("/lps/x", CAMPANHA), "/lps/x");
 });
+
+// Hotlink da Hotmart (go.hotmart.com): o redirect descarta os utm_* e a página recebe
+// só `sck` e `hsrc`. É o caminho de toda venda que a Athena fecha no WhatsApp.
+test("hotlink da Hotmart: sck e src prontos chegam no checkout sem UTM nenhum", () => {
+  const p = params(montarUrlCheckout(SHADOW, { sck: "wpp_athena_organico", src: "wpp_athena" }));
+  assert.equal(p.get("src"), "wpp_athena");
+  assert.equal(p.get("sck"), "wpp_athena_organico");
+  assert.equal(p.get("off"), "k2warcrt");
+  assert.equal(p.get("utm_source"), null);
+});
+
+test("src/sck prontos ganham do derivado dos UTMs, que seguem sendo repassados", () => {
+  const p = params(montarUrlCheckout(SHADOW, { ...CAMPANHA, sck: "wpp_athena_organico", src: "wpp_athena" }));
+  assert.equal(p.get("src"), "wpp_athena");
+  assert.equal(p.get("sck"), "wpp_athena_organico");
+  assert.equal(p.get("utm_source"), "facebook");
+});
+
+test("src/sck prontos não sobrescrevem o que já está escrito no link", () => {
+  const p = params(montarUrlCheckout(SHADOW + "&src=fixo&sck=fixo2", { sck: "wpp_athena_organico", src: "wpp_athena" }));
+  assert.equal(p.get("src"), "fixo");
+  assert.equal(p.get("sck"), "fixo2");
+});

@@ -40,9 +40,18 @@ export const MONTAR_URL_JS = `function montarUrlCheckout(href, origem) {
       if (v && !u.searchParams.has(k)) u.searchParams.set(k, String(v));
     }
 
-    if (!u.searchParams.has('src') && o.utm_source) {
-      var src = sanitizar(o.utm_source);
+    // src/sck que já chegaram prontos na URL da página ganham do derivado dos UTMs.
+    // É o caso do hotlink da Hotmart (go.hotmart.com): o redirect descarta os utm_*
+    // e entrega só \`sck\` e \`hsrc\` (o src em base64), então sem isto a venda que vem
+    // do WhatsApp chega no checkout sem origem nenhuma.
+    if (!u.searchParams.has('src')) {
+      var src = sanitizar(o.src || o.utm_source || '');
       if (src) u.searchParams.set('src', src);
+    }
+
+    if (!u.searchParams.has('sck') && o.sck) {
+      var sckPronto = sanitizar(o.sck);
+      if (sckPronto) u.searchParams.set('sck', sckPronto);
     }
 
     if (!u.searchParams.has('sck')) {
@@ -89,6 +98,15 @@ export function buildUtmHotmartForwarder(): string {
         var v = q.get(CHAVES[i]);
         if (v) { atual[CHAVES[i]] = v; achou = true; }
       }
+      // Origem que já vem pronta (hotlink da Hotmart ou link montado à mão).
+      var sck = q.get('sck');
+      if (sck) { atual.sck = sck; achou = true; }
+      var src = q.get('src');
+      if (!src) {
+        // O redirect do go.hotmart.com entrega o src em base64 no parâmetro hsrc.
+        try { var h = q.get('hsrc'); if (h) src = atob(h); } catch (e) { src = ''; }
+      }
+      if (src) { atual.src = src; achou = true; }
       try {
         if (achou) sessionStorage.setItem(CHAVE, JSON.stringify(atual));
         else {
